@@ -68,7 +68,7 @@ class RentalRegressionTests(unittest.TestCase):
             'PAYMENTS_ENABLED': 'true', 'GAS_RESERVE_NANO': '0',
             'STARS_PER_TON': '90.90909090909090909090909091',
             'CATALOG_API_TOKEN': 'offline', 'TON_WALLET_MNEMONIC': 'offline',
-            'TON_WALLET_ADDRESS': 'offline',
+            'TON_WALLET_ADDRESS': 'offline', 'ADMIN_ID': '1', 'CATALOG_API_BASE_URL': 'https://catalog.invalid',
         }):
             self.assertEqual(load_settings().gas_reserve_nano, 0)
 
@@ -333,7 +333,14 @@ class RentalRegressionTests(unittest.TestCase):
         orders = RentalOrders(old)
         oid = orders.create_quote(user_id=1001,category='gifts',nft_address='migration',nft_name='migration',duration_seconds=86400,price_per_day='1',amount_nano=1,stars_amount=1,markup_percent=20,transaction={},valid_until=int(time.time())+300)
         old.execute("UPDATE rental_orders SET status='refunded' WHERE order_id=?",(oid,))
-        old.execute('ALTER TABLE rental_orders DROP COLUMN refund_status')
+        # turn the fresh database into a genuine v3 one: undo what migrations v4..v8 added
+        old.execute('DROP TABLE rental_admin_logs')                       # v8
+        old.execute('DROP INDEX idx_rental_ton_memo')                     # v7
+        for col in ('payment_method','ton_price_nano','ton_invoice_memo','ton_invoice_url',
+                    'ton_invoice_expires_at','ton_received_nano','ton_payment_tx_hash','ton_payment_status'):
+            old.execute(f'ALTER TABLE rental_orders DROP COLUMN {col}')
+        old.execute('DROP TABLE star_sales')                              # v5, v6
+        old.execute('ALTER TABLE rental_orders DROP COLUMN refund_status') # v4
         old.execute('PRAGMA user_version=3')
         old.close()
         migrated = Database(path)
@@ -416,7 +423,7 @@ class RentalRegressionTests(unittest.TestCase):
         price = sale_price_nano(cost,20)
         self.assertGreater(price,cost)
         self.assertEqual(price % 10,0)
-        self.assertGreaterEqual(float(invoice_amount(price)) * .98, cost / 1e9 * 1.2)
+        self.assertGreaterEqual(float(invoice_amount(price)), cost / 1e9 * 1.2)   # direct TON, no provider fee
         sales = StarSales(self.db)
         oid = sales.create(1001,'Alice_1','Alice',50,cost,price)
         self.assertEqual(sales.get(oid)['status'],'creating')
@@ -434,21 +441,19 @@ class RentalRegressionTests(unittest.TestCase):
         cost=611184000
         price=sale_price_nano(cost,20)
         oid=sales.create(1001,'Alice_1','Alice',50,cost,price)
-        sales.transition(oid,'creating','invoice_pending',invoice_uuid='uuid',invoice_url='https://pay.heleket.com/pay/uuid')
-        info={'order_id':oid,'uuid':'uuid','amount':invoice_amount(price),'currency':'TON',
-              'payment_status':'paid','payment_amount':invoice_amount(price),'is_final':True}
-        heleket=SimpleNamespace(payment_info=AsyncMock(return_value=info))
+        sales.transition(oid,'creating','invoice_pending',invoice_uuid='memo-1',invoice_expires_at=int(time.time())+600)
         async def send(_,on_prepared,on_confirmed):
             self.assertTrue(on_prepared('hash'))
             on_confirmed({'wallet_fee_nano':1,'wallet_sent_nano':cost})
             return 'hash'
         sender=SimpleNamespace(validate_transaction=lambda _:None,balance_nano=AsyncMock(return_value=10**10),
-                               send_transaction=AsyncMock(side_effect=send))
+                               send_transaction=AsyncMock(side_effect=send),
+                               incoming_payment=AsyncMock(return_value={'amount_nano':price,'tx_hashes':['in-1']}))
         api=SimpleNamespace(stars_price=AsyncMock(return_value=cost),
                             stars_recipient=AsyncMock(return_value={'name':'Alice'}),
                             buy_stars=AsyncMock(return_value={'validUntil':int(time.time())+300,
                                'messages':[{'address':'dummy','amount':str(cost)}]}))
-        with patch.object(self.app,'star_sales',sales),patch.object(self.app,'heleket',heleket), \
+        with patch.object(self.app,'star_sales',sales), \
              patch.object(self.app,'ton_sender',sender),patch.object(self.app,'catalog_api',api), \
              patch.object(self.app,'SETTINGS',replace(self.app.SETTINGS,stars_sales_enabled=True)), \
              patch.object(self.app,'notify_star_sale',AsyncMock()), \
