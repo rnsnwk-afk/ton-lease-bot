@@ -1,6 +1,20 @@
+<div align="center">
+
 # TON Lease
 
+**Каталог аренды подарков, юзернеймов и номеров Telegram через внешний API**
+
 [![tests](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python%203.11+-3776AB?logo=python&logoColor=white)
+![aiogram 3](https://img.shields.io/badge/aiogram%203-2CA5E0?logo=telegram&logoColor=white)
+![aiohttp](https://img.shields.io/badge/aiohttp-2C5BB4?logo=aiohttp&logoColor=white)
+![TON](https://img.shields.io/badge/TON-0098EA)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+</div>
+
+## О проекте
 
 Telegram bot for browsing gifts, usernames and numbers listed for rent through an external catalog API. The first Termux version uses Telegram long polling and SQLite.
 
