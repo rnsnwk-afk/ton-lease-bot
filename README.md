@@ -1,5 +1,7 @@
 # TON Lease
 
+[![tests](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml)
+
 Telegram bot for browsing gifts, usernames and numbers listed for rent through an external catalog API. The first Termux version uses Telegram long polling and SQLite.
 
 ## Current checkout state
