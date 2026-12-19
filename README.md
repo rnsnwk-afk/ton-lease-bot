@@ -26,7 +26,7 @@
 
 Telegram bot for browsing gifts, usernames and numbers listed for rent through an external catalog API. The first Termux version uses Telegram long polling and SQLite.
 
-## Current checkout state
+## <a><img src="docs/readme/wallet.svg" width="35" alt="" align="absmiddle"></a>Current checkout state
 
 The bot requests the final rental amount from the API's unsigned transaction. The provider's support confirmed that `/pay` does not reserve the NFT and that each `messages[].amount` is the amount due for the requested operation. The bot sums those message amounts and shows the quote with the transaction's `validUntil` before it can issue a Stars invoice.
 
@@ -36,7 +36,7 @@ The configured markup is a reseller margin included in the customer price; it is
 
 `/v1/rent/my-rented/` is account-wide, so the bot uses its own order records to show each Telegram user only rentals purchased through that account. The API's login-code and toggle-login-code endpoints are used only for a user's active rented number. Promocodes remain disabled.
 
-## Features in this version
+## <a><img src="docs/readme/star.svg" width="35" alt="" align="absmiddle"></a>Features in this version
 
 - /start menu with three live catalog categories.
 - Inline buttons use a consistent set of Telegram custom emoji icons. Telegram requires the bot owner to have Premium for these icons; if Telegram rejects them, the bot retries with clean text-only buttons.
@@ -69,7 +69,7 @@ Set BOT_TOKEN and the numeric ADMIN_ID. Add a catalog API token to enable the ca
 
 Keep the process running in Termux as long as the bot is needed. Android may stop background processes or suspend networking, so Termux is not a 24/7 hosting guarantee.
 
-## Configuration
+## <a><img src="docs/readme/gear.svg" width="35" alt="" align="absmiddle"></a>Configuration
 
 - BOT_TOKEN: Telegram token from BotFather.
 - ADMIN_ID: numeric Telegram ID of the owner.
@@ -88,7 +88,7 @@ Keep the process running in Termux as long as the bot is needed. Android may sto
 
 .env, the database, logs and backups are excluded from Git. Do not send wallet recovery phrases, private keys or API tokens to the bot.
 
-## User menu
+## <a><img src="docs/readme/chat.svg" width="35" alt="" align="absmiddle"></a>User menu
 
 - Gifts, Usernames, Numbers: API catalog.
 - Search uses local name matching across pages; gift filters and sort values are limited to the catalog API schema.
@@ -98,7 +98,7 @@ Keep the process running in Termux as long as the bot is needed. Android may sto
 - Support opens @cunemu.
 - Gift previews use Telegram NFT links derived from collectible names. Cards show the provider daily rate; the final Stars price is shown after requesting an API quote.
 
-## Owner commands
+## <a><img src="docs/readme/chat.svg" width="35" alt="" align="absmiddle"></a>Owner commands
 
 - /admin, /help
 - /stats [today|7d|30d|all] [csv] (custom range: `/stats YYYY-MM-DD YYYY-MM-DD [csv]`)
@@ -119,7 +119,7 @@ Keep the process running in Termux as long as the bot is needed. Android may sto
 
 Admin access is checked by numeric Telegram ID in each command and publishing callback. Ordinary users do not see admin controls.
 
-## Backups and restore
+## <a><img src="docs/readme/folder.svg" width="35" alt="" align="absmiddle"></a>Backups and restore
 
 /backup uses SQLite's online backup API and retains the latest ten copies under DATA_DIR/backups/. It excludes .env. To restore, first stop the bot and run:
 
@@ -127,7 +127,7 @@ Admin access is checked by numeric Telegram ID in each command and publishing ca
 
 The restore utility checks the SQLite database, makes a safety copy of the current database, then replaces the live database. Copy the generated .sqlite3 backup to another location manually if you want an off-device copy.
 
-## Payment handling
+## <a><img src="docs/readme/wallet.svg" width="35" alt="" align="absmiddle"></a>Payment handling
 
 Stars invoices use Telegram's `XTR` currency, and successful payment updates are stored with their Telegram charge IDs so the bot can refund before a TON send. The owner can use `/refund ID` for any recorded Stars payment, including active and completed rentals, and confirm the refund in the private chat. This operation does not require the catalog API and does not cancel on-chain rental or recover spent TON. Active rentals keep their expiry and access. Refund state is recorded separately and included in `/finances`; already-refunded and unpaid orders never initiate another refund. Automatic refunds retain their restricted eligibility.
 
@@ -136,7 +136,7 @@ Rental expiry reminders run once per minute, independently of the catalog digest
 Use /setguide in the owner’s private chat to upload two separate photos showing the QR icon and Copy link. Both photos are published together after the second upload. /guide previews the saved pair; /cancel discards an unfinished upload.
 
 
-## Renewals and payment recovery
+## <a><img src="docs/readme/wallet.svg" width="35" alt="" align="absmiddle"></a>Renewals and payment recovery
 
 Active rentals offer a renewal button. The selected duration is the new **total** rental duration, as required by the provider's `/extend/` endpoint. Renewal invoices have separate payment records; the original rental expiry changes only after the API confirms a later end time. Gift rentals include the NFT profile connection flow and gift-specific profile instructions. Duration shortcuts coexist with manual day entry.
 
@@ -144,7 +144,7 @@ Before accepting checkout, the bot checks the wallet balance and reserves capaci
 
 `/finances` separates customer payments, refunds, quoted outgoing amounts and measured wallet receipts. Contract-internal costs, returned funds and the Stars withdrawal conversion are not yet reconciled, so the report does not claim net profit. The owner relayed provider support's clarification: newer contracts include a fixed 0.1 TON in the API amount, with 0.045 TON returned immediately. Most, but not all, NFTs use those contracts. The extra bot reserve is now zero; customer quotes use the full API amount plus markup, without assuming every contract returns 0.045 TON.
 
-## Managed process on this installation
+## <a><img src="docs/readme/terminal.svg" width="35" alt="" align="absmiddle"></a>Managed process on this installation
 
 With dependencies installed in `.venv`, use:
 
@@ -164,13 +164,13 @@ TON preparation uses a shared keyless Toncenter request limiter across balance, 
 Rental and renewal checkout uses Telegram Stars (XTR). The main menu has a separate Stars purchase flow paid directly to the configured TON wallet.
 
 
-## Stars resale with direct TON payments
+## <a><img src="docs/readme/wallet.svg" width="35" alt="" align="absmiddle"></a>Stars resale with direct TON payments
 
 The main menu includes Stars sales. A customer selects a Telegram recipient and quantity from 50 to 1,000,000. The bot checks the recipient and live price through Marketapp, adds `STARS_SALES_MARKUP_PERCENT`, then creates a 15-minute payment request for the configured TON wallet. Each request uses an order-specific on-chain comment; the bot checks incoming TON transfers and waits for the quoted amount before delivery. The buyer pays the network fee for the incoming transfer. The operator wallet must also retain TON for the outgoing purchase and network fee.
 
 Only a confirmed on-chain payment with the exact comment and at least the quoted amount triggers the Stars purchase. Incoming payment transaction hashes and amounts are stored. Partial payments remain under review so the customer can send the remainder with the same comment. Expired orders are checked for late transfers for 24 hours and manually via the order status button. Outgoing transaction hashes are stored before broadcast; uncertain sends never run twice automatically. Owner commands: `/starsorder ID` and `/starsfinances`.
 
-## Rental checkout via Keeper
+## <a><img src="docs/readme/wallet.svg" width="35" alt="" align="absmiddle"></a>Rental checkout via Keeper
 
 Rental and renewal quotes offer Stars and direct TON payment. TON checkout creates a 15-minute Keeper link with the configured wallet, exact amount, and a unique `TLRENT-...` comment. The bot checks confirmed incoming transfers for that comment and starts rental fulfillment only after an exact payment. Partial, excess, late, or unfulfillable TON payments require manual review; TON refunds are handled manually after verifying the payment and return address. Customers can reopen payment status from **My orders**. Existing Stars refunds continue through Telegram.
 
