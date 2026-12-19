@@ -12,7 +12,15 @@
 
 <p align="center"><strong>Каталог аренды подарков, юзернеймов и номеров Telegram через внешний API</strong></p>
 
-<p align="center"><sub>Python · aiogram 3 · aiohttp · TON · SQLite · <a href="LICENSE">MIT</a></sub></p>
+<p align="center">
+  <a href="https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml"><img src="https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/aiogram-3.x-2CA5E0?logo=telegram&logoColor=white" alt="aiogram 3">
+  <img src="https://img.shields.io/badge/aiohttp-2C5BB4?logo=aiohttp&logoColor=white" alt="aiohttp">
+  <img src="https://img.shields.io/badge/TON-0098EA?logo=ton&logoColor=white" alt="TON">
+  <img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
+</p>
 
 ## <a><img src="docs/readme/clock.svg" width="35" alt="" align="absmiddle"></a>О проекте
 
@@ -187,4 +195,4 @@ Telegram's terms require Stars for digital goods sold inside Telegram bots. Dire
   <a href="https://t.me/cunemu"><img src="docs/readme/dm-sky.svg" alt="Написать в Telegram" width="222"></a>
 </p>
 
-[![tests](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml) · [Портфолио severom](https://github.com/rnsnwk-afk) · [Лицензия](LICENSE)
+[Портфолио severom](https://github.com/rnsnwk-afk) · [Лицензия](LICENSE)
