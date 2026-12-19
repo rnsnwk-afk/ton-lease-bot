@@ -1,20 +1,20 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(max-width: 576px)" srcset="docs/readme/compact.svg">
+    <img src="docs/readme/cover.svg" width="100%" alt="TON Lease — Аренда в Telegram">
+  </picture>
+</p>
 
-# TON Lease
+<p align="center">
+  <a href="#start"><img src="docs/readme/start-sky.svg" alt="Запуск" width="112"></a> &nbsp;
+  <a href="https://github.com/rnsnwk-afk/ton-lease-bot/archive/refs/heads/main.zip"><img src="docs/readme/zip.svg" alt="Скачать ZIP" width="147"></a>
+</p>
 
-**Каталог аренды подарков, юзернеймов и номеров Telegram через внешний API**
+<p align="center"><strong>Каталог аренды подарков, юзернеймов и номеров Telegram через внешний API</strong></p>
 
-[![tests](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/Python%203.11+-3776AB?logo=python&logoColor=white)
-![aiogram 3](https://img.shields.io/badge/aiogram%203-2CA5E0?logo=telegram&logoColor=white)
-![aiohttp](https://img.shields.io/badge/aiohttp-2C5BB4?logo=aiohttp&logoColor=white)
-![TON](https://img.shields.io/badge/TON-0098EA)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
+<p align="center"><sub>Python · aiogram 3 · aiohttp · TON · SQLite · <a href="LICENSE">MIT</a></sub></p>
 
-</div>
-
-## О проекте
+## <a><img src="docs/readme/clock.svg" width="35" alt="" align="absmiddle"></a>О проекте
 
 Telegram bot for browsing gifts, usernames and numbers listed for rent through an external catalog API. The first Termux version uses Telegram long polling and SQLite.
 
@@ -45,7 +45,9 @@ The configured markup is a reseller margin included in the customer price; it is
 
 SQLite stores quote, payment, send, refund and review states. A button click is never treated as payment; only Telegram's `successful_payment` update advances a Stars order.
 
-## Install in Termux
+<a id="start"></a>
+
+## <a><img src="docs/readme/terminal.svg" width="35" alt="" align="absmiddle"></a>Install in Termux
 
     pkg update
     pkg install python
@@ -181,4 +183,8 @@ Telegram's terms require Stars for digital goods sold inside Telegram bots. Dire
 
 ---
 
-<p align="center">Автор: <b>severom</b> · нужен похожий бот? Пишите в Telegram <a href="https://t.me/cunemu"><b>@cunemu</b></a></p>
+<p align="center">
+  <a href="https://t.me/cunemu"><img src="docs/readme/dm-sky.svg" alt="Написать в Telegram" width="222"></a>
+</p>
+
+[![tests](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/ton-lease-bot/actions/workflows/tests.yml) · [Портфолио severom](https://github.com/rnsnwk-afk) · [Лицензия](LICENSE)
